@@ -10,9 +10,9 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e # v2.8.0
       - name: Use Node.js 12.x
-        uses: actions/setup-node@v1
+        uses: actions/setup-node@f1f314fca9dfce2769ece7d933488f076716723e # v1.4.6
         with:
           node-version: 12.x
       # Build needs around 400 seconds on Netlify.
@@ -22,13 +22,13 @@ jobs:
       - name: Sleep 400 seconds
         run: sleep 400
       - name: Waiting for 200 from the Netlify Preview
-        uses: jakepartusch/wait-for-netlify-action@v1
+        uses: jakepartusch/wait-for-netlify-action@7dcdeb40c6bc3710a8099702a1fa1ce2c5e322a6 # v1
         id: wait-for-netflify-preview
         with:
           site_name: 'docs-nestjs'
           max_timeout: 600
       - name: Run Lighthouse on urls and validate with lighthouserc
-        uses: treosh/lighthouse-ci-action@v3
+        uses: treosh/lighthouse-ci-action@3f01a66925eae1613cb01504ae14ddb29b76cf0d # v3
         with:
           urls: |
             ${{ steps.wait-for-netflify-preview.outputs.url }}
